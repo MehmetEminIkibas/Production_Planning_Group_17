@@ -14,6 +14,8 @@ source("R/aggregate_heuristics.R", local = TRUE)
 source("R/aggregate_lp.R", local = TRUE)
 source("R/aggregate_transport.R", local = TRUE)
 source("R/aggregate_disagg.R", local = TRUE)
+source("R/facility_layout.R", local = TRUE)
+source("R/facility_location.R", local = TRUE)
 
 ui <- navbarPage(
   title = "Production Planning & Forecasting System - Group 17",
@@ -25,13 +27,19 @@ ui <- navbarPage(
   forecasting_ui("forecasting"),
 
   # 3. Aggregate planning menu (includes its own Data & Costs page)
-  aggregate_planning_ui("aggregate")
+  aggregate_planning_ui("aggregate"),
+
+  # 4. Facility layout and location methods (Assignment 4)
+  fl_ui("facility_layout"),
+  loc_ui("facility_location")
 )
 
 server <- function(input, output, session) {
   learning_server("learning")
   forecasting_server("forecasting")
   aggregate_planning_server("aggregate")
+  fl_server("facility_layout")
+  loc_server("facility_location")
 }
 
 shinyApp(ui, server)

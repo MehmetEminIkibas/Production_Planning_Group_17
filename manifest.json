@@ -1356,7 +1356,7 @@
       "checksum": "a71f73b19c393384b71e3035b550b2c4"
     },
     "app.R": {
-      "checksum": "7b2bb67759183101732bc16ab7c29b8b"
+      "checksum": "549e685100aad4d6df0baf89dcdd0312"
     },
     "DEMO_SCRIPT.md": {
       "checksum": "7419a1e56edd16ee6258a533c9798448"
@@ -1395,7 +1395,7 @@
       "checksum": "5e14fb9c8a752c0b06caebc0bb857fba"
     },
     "README.md": {
-      "checksum": "a43a55b15f1520938ada9d40593bcd64"
+      "checksum": "ceaade1c86f4a55e3871e0b1971905a2"
     },
     "Sample/veri_mevsimsel.xlsx": {
       "checksum": "760173a3e02fb8ff28c8d9d1bab90eab"
@@ -1405,6 +1405,12 @@
     },
     "Sample/veri_trend.csv": {
       "checksum": "2fbdd33a45de077039b3ee9fd03a0edf"
+    },
+    "R/facility_layout.R": {
+      "checksum": "c57c3f9bdddfbe7462297f9c27ec3170"
+    },
+    "R/facility_location.R": {
+      "checksum": "2db8026b71f539a3143d6bb9ef6bb646"
     }
   },
   "users": null
