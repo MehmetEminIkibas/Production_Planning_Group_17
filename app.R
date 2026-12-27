@@ -16,6 +16,13 @@ source("R/aggregate_transport.R", local = TRUE)
 source("R/aggregate_disagg.R", local = TRUE)
 source("R/facility_layout.R", local = TRUE)
 source("R/facility_location.R", local = TRUE)
+source("R/inventory_common.R", local = TRUE)
+source("R/inventory_abc.R", local = TRUE)
+source("R/inventory_eoq.R", local = TRUE)
+source("R/inventory_epq.R", local = TRUE)
+source("R/inventory_discount.R", local = TRUE)
+source("R/inventory_newsvendor.R", local = TRUE)
+source("R/inventory.R", local = TRUE)
 
 ui <- navbarPage(
   title = "Production Planning & Forecasting System - Group 17",
@@ -31,7 +38,10 @@ ui <- navbarPage(
 
   # 4. Facility layout and location methods (Assignment 4)
   fl_ui("facility_layout"),
-  loc_ui("facility_location")
+  loc_ui("facility_location"),
+
+  # 5. Inventory planning menu (Assignment 5)
+  inventory_ui("inventory")
 )
 
 server <- function(input, output, session) {
@@ -40,6 +50,7 @@ server <- function(input, output, session) {
   aggregate_planning_server("aggregate")
   fl_server("facility_layout")
   loc_server("facility_location")
+  inventory_server("inventory")
 }
 
 shinyApp(ui, server)
