@@ -1377,7 +1377,7 @@
       "checksum": "09a49f2ca2dc915d6ea4b3b6fd7489de"
     },
     "R/forecasting_boxjenkins.R": {
-      "checksum": "94243559e6495a47a6a1cad1c06b7a94"
+      "checksum": "728d69b2796e06f7fc1af69cf93e1db6"
     },
     "R/forecasting_seasonal.R": {
       "checksum": "50fff24909b07cd9f2608da227b9c8fa"
@@ -1389,7 +1389,7 @@
       "checksum": "f0b08d58cd96c1a4478323db7294f9e8"
     },
     "R/forecasting.R": {
-      "checksum": "fccec7be63b09af371c513266a8d1216"
+      "checksum": "d15cc825e87352cac71aaab1a6670ba2"
     },
     "R/inventory_abc.R": {
       "checksum": "cd2c9ba11f65324ffa56c5fc68fcb485"

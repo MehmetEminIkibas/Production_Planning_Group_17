@@ -28,6 +28,7 @@ forecasting_ui <- function(id) {
     tabPanel("Winters' Method", fc_winters_ui(ns("winters"))),
     "----",
     "Box-Jenkins",
+    tabPanel("Suggested Model", fc_suggest_ui(ns("suggest"))),
     tabPanel("AR", fc_bj_ui(ns("ar"), "AR")),
     tabPanel("MA", fc_bj_ui(ns("bjma"), "MA")),
     tabPanel("ARMA", fc_bj_ui(ns("arma"), "ARMA")),
@@ -54,6 +55,7 @@ forecasting_server <- function(id) {
     fc_holt_server("holt", trend)
     fc_decomp_server("decomp", seasonal)
     fc_winters_server("winters", seasonal)
+    fc_suggest_server("suggest", trend)
     fc_bj_server("ar", stationary, "AR")
     fc_bj_server("bjma", stationary, "MA")
     fc_bj_server("arma", stationary, "ARMA")
@@ -112,7 +114,7 @@ fc_data_ui <- function(id) {
                "The selected series is used by every method in the Forecasting menu."),
       helpText("Until a file is uploaded, every method uses a built-in example series:",
                "stationary (moving averages, exponential smoothing, AR, MA, ARMA),",
-               "trend (Holt, ARIMA) or seasonal (seasonal factors, decomposition, Winters).")
+               "trend (Holt, ARIMA, suggested Box-Jenkins model) or seasonal (seasonal factors, decomposition, Winters).")
     ),
     mainPanel(
       width = 8,
@@ -360,11 +362,13 @@ fc_horizon <- function(input) {
 }
 
 # Standard layout of a method page: controls on the left, results on the right
-fc_method_layout <- function(ns, controls, extra = NULL) {
+# (top is shown above the plot, extra is shown above the forecast table)
+fc_method_layout <- function(ns, controls, extra = NULL, top = NULL) {
   sidebarLayout(
     sidebarPanel(width = 4, controls),
     mainPanel(
       width = 8,
+      top,
       plotOutput(ns("plot"), height = "380px"),
       fluidRow(
         column(6, h4("Parameters"), tableOutput(ns("params"))),
