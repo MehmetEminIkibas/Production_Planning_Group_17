@@ -22,7 +22,7 @@ inv_abc_ui <- function(id) {
       width = 4,
       radioButtons(ns("source"), "Data:",
                    choices = c("Upload item list" = "file", "Use built-in example" = "example"),
-                   inline = TRUE),
+                   selected = "example", inline = TRUE),
       conditionalPanel(
         condition = "input.source == 'file'", ns = ns,
         inv_file_ui(ns("file")),

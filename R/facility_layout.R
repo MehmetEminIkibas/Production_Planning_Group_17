@@ -149,8 +149,8 @@ fl_server <- function(id) {
     output$ft_summary <- renderPrint({
       z <- ft()
       cat("Total cost:", round(z$total, 2), "\nLargest cell(s):\n")
-      apply(z$max, 1, function(r) cat(rownames(z$cost)[r[1]], "→", colnames(z$cost)[r[2]],
-                                      "=", round(z$cost[r[1],r[2]],2), "\n"))
+      invisible(apply(z$max, 1, function(r) cat(rownames(z$cost)[r[1]], "→", colnames(z$cost)[r[2]],
+                                      "=", round(z$cost[r[1],r[2]],2), "\n")))
     })
 
     assignment <- eventReactive(input$as_go, {

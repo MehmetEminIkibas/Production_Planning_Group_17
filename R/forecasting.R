@@ -1,6 +1,7 @@
 # Forecasting module
 # Groups all forecasting methods under one "Forecasting" menu of the app.
 # Data is uploaded once on the "Data" page and shared by every method page.
+# Until a file is uploaded, every method shows a built-in example series.
 # Method pages live in forecasting_stationary.R, forecasting_trend.R,
 # forecasting_seasonal.R and forecasting_boxjenkins.R.
 
@@ -38,20 +39,49 @@ forecasting_server <- function(id) {
   moduleServer(id, function(input, output, session) {
     data <- fc_data_server("data")
 
-    fc_ma_server("ma", data)
-    fc_wma_server("wma", data)
-    fc_ses_server("ses", data)
-    fc_sf_server("sf", data)
-    fc_holt_server("holt", data)
-    fc_decomp_server("decomp", data)
-    fc_winters_server("winters", data)
-    fc_bj_server("ar", data, "AR")
-    fc_bj_server("bjma", data, "MA")
-    fc_bj_server("arma", data, "ARMA")
-    fc_bj_server("arima", data, "ARIMA")
+    # Uploaded series, or the matching example series while no file is uploaded
+    use_data <- function(type) {
+      reactive(if (data$uploaded()) data$series() else fc_example_series(type))
+    }
+    stationary <- use_data("Stationary")
+    trend <- use_data("Trend")
+    seasonal <- use_data("Seasonal")
+
+    fc_ma_server("ma", stationary)
+    fc_wma_server("wma", stationary)
+    fc_ses_server("ses", stationary)
+    fc_sf_server("sf", seasonal)
+    fc_holt_server("holt", trend)
+    fc_decomp_server("decomp", seasonal)
+    fc_winters_server("winters", seasonal)
+    fc_bj_server("ar", stationary, "AR")
+    fc_bj_server("bjma", stationary, "MA")
+    fc_bj_server("arma", stationary, "ARMA")
+    fc_bj_server("arima", trend, "ARIMA")
 
     return(data)
   })
+}
+
+
+# ---------------------------------------------------------------------------
+# Example data (same values as stationary.csv, trend.csv and seasonal.xlsx in
+# the Sample folder), used until the user uploads a file
+# ---------------------------------------------------------------------------
+
+fc_example_data <- function() {
+  data.frame(
+    Stationary = c(20, 22, 19, 21, 24, 20, 18, 23, 21, 22,
+                   25, 19, 20, 22, 24, 21, 23, 20, 18, 22),
+    Trend = c(10, 12, 15, 14, 18, 20, 22, 25, 24, 28,
+                   30, 32, 35, 34, 38, 40, 42, 45, 48, 50),
+    Seasonal = c(15, 30, 45, 20, 15, 32, 48, 22, 16, 35,
+                   50, 25, 18, 33, 46, 21, 14, 31, 47, 24)
+  )
+}
+
+fc_example_series <- function(type) {
+  list(y = fc_example_data()[[type]], name = paste("Example data:", tolower(type), "series"))
 }
 
 
@@ -79,7 +109,10 @@ fc_data_ui <- function(id) {
       uiOutput(ns("sheet_ui")),
       selectInput(ns("series"), "Select series (column):", choices = NULL),
       helpText("Each column is one time series, one row per period.",
-               "The selected series is used by every method in the Forecasting menu.")
+               "The selected series is used by every method in the Forecasting menu."),
+      helpText("Until a file is uploaded, every method uses a built-in example series:",
+               "stationary (moving averages, exponential smoothing, AR, MA, ARMA),",
+               "trend (Holt, ARIMA) or seasonal (seasonal factors, decomposition, Winters).")
     ),
     mainPanel(
       width = 8,
@@ -150,7 +183,19 @@ fc_data_server <- function(id) {
       list(y = y, name = input$series)
     })
 
+    uploaded <- reactive(!is.null(input$file))
+
     output$plot <- renderPlot({
+      if (!uploaded()) {
+        ex <- fc_example_data()
+        par(mfrow = c(1, 3))
+        for (type in names(ex)) {
+          plot(ex[[type]], type = "o", pch = 16, lwd = 2, xlab = "Period", ylab = "Demand",
+               main = paste("Example:", tolower(type), "series"))
+          grid()
+        }
+        return(invisible(NULL))
+      }
       d <- series()
       validate(need(!is.null(d), "Upload a file and select a numeric column."))
       plot(d$y, type = "o", pch = 16, lwd = 2, xlab = "Period", ylab = "Demand",
@@ -159,17 +204,17 @@ fc_data_server <- function(id) {
     })
 
     output$summary <- renderTable({
+      stats <- function(y) c(length(y), mean(y), sd(y), min(y), max(y))
+      measure <- c("Number of periods", "Mean", "Standard deviation", "Minimum", "Maximum")
+      if (!uploaded()) return(data.frame(Measure = measure, lapply(fc_example_data(), stats)))
       d <- series()
       req(d)
-      data.frame(
-        Measure = c("Number of periods", "Mean", "Standard deviation", "Minimum", "Maximum"),
-        Value = c(length(d$y), mean(d$y), sd(d$y), min(d$y), max(d$y))
-      )
+      data.frame(Measure = measure, Value = stats(d$y))
     }, digits = 2)
 
-    output$preview <- renderTable(head(raw_data(), 10))
+    output$preview <- renderTable(head(if (uploaded()) raw_data() else fc_example_data(), 10))
 
-    series
+    list(series = series, uploaded = uploaded)
   })
 }
 

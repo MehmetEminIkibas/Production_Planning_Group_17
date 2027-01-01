@@ -127,9 +127,9 @@ ap_data_ui <- function(id) {
       ),
       conditionalPanel(
         condition = "input.k_mode == 'compute'", ns = ns,
-        numericInput(ns("past_units"), "Units produced:", value = 22850, min = 0),
+        numericInput(ns("past_units"), "Units produced:", value = 245, min = 0),
         numericInput(ns("past_workers"), "Number of workers:", value = 76, min = 0),
-        numericInput(ns("past_days"), "Working days:", value = 2052, min = 0),
+        numericInput(ns("past_days"), "Working days:", value = 22, min = 0),
         helpText("K = units produced / (workers x working days)")
       )
     ),

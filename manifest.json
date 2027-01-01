@@ -1352,14 +1352,8 @@
     }
   },
   "files": {
-    ".claude/launch.json": {
-      "checksum": "a71f73b19c393384b71e3035b550b2c4"
-    },
     "app.R": {
-      "checksum": "549e685100aad4d6df0baf89dcdd0312"
-    },
-    "DEMO_SCRIPT.md": {
-      "checksum": "7419a1e56edd16ee6258a533c9798448"
+      "checksum": "ea469aa3a358af84b8fda84e6f50a083"
     },
     "R/aggregate_disagg.R": {
       "checksum": "7f056c1f7fe38fd8ee55abe7846872e0"
@@ -1371,10 +1365,16 @@
       "checksum": "f77a26b3e49d1d4d116767954e1b93e7"
     },
     "R/aggregate_planning.R": {
-      "checksum": "0479cf110bbf3db1fbf08ad0bcfb8dac"
+      "checksum": "1a0edc3b1fcbd6af4bf44fad92c2a6ab"
     },
     "R/aggregate_transport.R": {
       "checksum": "120a6508f7e4e664f383be9fd9a496f8"
+    },
+    "R/facility_layout.R": {
+      "checksum": "9975c1ba5710a2bd651755392daca2f3"
+    },
+    "R/facility_location.R": {
+      "checksum": "09a49f2ca2dc915d6ea4b3b6fd7489de"
     },
     "R/forecasting_boxjenkins.R": {
       "checksum": "94243559e6495a47a6a1cad1c06b7a94"
@@ -1389,13 +1389,64 @@
       "checksum": "f0b08d58cd96c1a4478323db7294f9e8"
     },
     "R/forecasting.R": {
-      "checksum": "048c85dff44aed3f766a7c118254792f"
+      "checksum": "fccec7be63b09af371c513266a8d1216"
     },
-    "R/learning_curve.R": {
-      "checksum": "5e14fb9c8a752c0b06caebc0bb857fba"
+    "R/inventory_abc.R": {
+      "checksum": "cd2c9ba11f65324ffa56c5fc68fcb485"
+    },
+    "R/inventory_common.R": {
+      "checksum": "74b6187ac6d037cd7334888ae2fe5204"
+    },
+    "R/inventory_discount.R": {
+      "checksum": "a676d253f567359060fc670ee5dd79a2"
+    },
+    "R/inventory_eoq.R": {
+      "checksum": "eaa56bcd7312c16c066a8d96ff87b8da"
+    },
+    "R/inventory_epq.R": {
+      "checksum": "81db6279b2f460533bf0df1410d1b23c"
+    },
+    "R/inventory_newsvendor.R": {
+      "checksum": "800654523824fd8e1f1007aa12c0e784"
+    },
+    "R/inventory.R": {
+      "checksum": "d5d476733bcd37c2285ebb11d3bbb2ff"
     },
     "README.md": {
-      "checksum": "ceaade1c86f4a55e3871e0b1971905a2"
+      "checksum": "7b00253fd5fdd2d6f9c84bdc06176025"
+    },
+    "Sample/aggregate_demand.csv": {
+      "checksum": "8a16393d8d75a554586bc0805b96c0ad"
+    },
+    "Sample/inventory_abc_items.csv": {
+      "checksum": "118d55cd7bc5a7a1af14116725d8c674"
+    },
+    "Sample/inventory_abc_items.xlsx": {
+      "checksum": "aca31e6b0caf9ef49d4edcafb98013ae"
+    },
+    "Sample/inventory_discount_breaks.csv": {
+      "checksum": "a574bef5fb3cf1e443a81df4983c834b"
+    },
+    "Sample/inventory_eoq_items.csv": {
+      "checksum": "2c09dc6b7b06c1e0fd71c12d2a2adbac"
+    },
+    "Sample/inventory_eoq_items.xlsx": {
+      "checksum": "628623cb6a3f64527d8fa1ab2b78337d"
+    },
+    "Sample/inventory_epq_items.csv": {
+      "checksum": "35b342db29f5591ecb7a4e77e11e72ee"
+    },
+    "Sample/inventory_newsvendor_demand.csv": {
+      "checksum": "e87002bca6d8e73ba3cf45e3161159be"
+    },
+    "Sample/seasonal.xlsx": {
+      "checksum": "c26b5fbd2344d3c2e728f32c262bf938"
+    },
+    "Sample/stationary.csv": {
+      "checksum": "7c225501014cd7748e488b0964ed57a9"
+    },
+    "Sample/trend.csv": {
+      "checksum": "d6c9fc20c4b337ea2b0dc1dbd301d536"
     },
     "Sample/veri_mevsimsel.xlsx": {
       "checksum": "760173a3e02fb8ff28c8d9d1bab90eab"
@@ -1405,12 +1456,6 @@
     },
     "Sample/veri_trend.csv": {
       "checksum": "2fbdd33a45de077039b3ee9fd03a0edf"
-    },
-    "R/facility_layout.R": {
-      "checksum": "c57c3f9bdddfbe7462297f9c27ec3170"
-    },
-    "R/facility_location.R": {
-      "checksum": "2db8026b71f539a3143d6bb9ef6bb646"
     }
   },
   "users": null

@@ -42,7 +42,7 @@ loc_ui <- function(id) {
       sidebarLayout(
         sidebarPanel(width=4,
           helpText("Enter one existing point per line: name, x, y, weight."),
-          textAreaInput(ns("sf_points"), "Coordinates and weights", "P1, 2, 3, 10\nP2, 8, 4, 15\nP3, 5, 10, 8", rows=5),
+          textAreaInput(ns("sf_points"), "Coordinates and weights", "P1, 2, 3, 10\nP2, 8, 4, 12\nP3, 5, 10, 11", rows=5),
           numericInput(ns("sf_tol"), "Weiszfeld convergence tolerance", 0.000001, min=0.000000001, step=0.000001),
           numericInput(ns("sf_maxit"), "Maximum iterations", 100, min=1, step=1),
           actionButton(ns("sf_go"), "Solve single-facility problem", class="btn-primary")
